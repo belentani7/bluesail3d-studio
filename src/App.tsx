@@ -35,13 +35,13 @@ import { ExperiencesAndComparator } from './components/ExperiencesAndComparator'
 import { BookingConfigurator, ProformaModal } from './components/BookingConfigurator';
 import { LegalAndCookieBar } from './components/LegalAndCookieBar';
 
-const LazyOperationsPortalModal = lazy(() =>
+const LazyOperationsPortalModal = import.meta.env.PROD ? null : lazy(() =>
   import('./components/OperationsPortalModal').then((m) => ({
     default: m.OperationsPortalModal,
   }))
 );
 
-const LazyAiConciergeDrawer = lazy(() =>
+const LazyAiConciergeDrawer = import.meta.env.PROD ? null : lazy(() =>
   import('./components/AiConciergeDrawer').then((m) => ({
     default: m.AiConciergeDrawer,
   }))
@@ -113,6 +113,7 @@ class AppErrorBoundary extends React.Component<
 }
 
 export default function App() {
+  const publicPreview = import.meta.env.PROD;
   const [brand, setBrand] = useState<BrandMode>('catamaran');
   const [locale, setLocale] = useState<LocaleCode>(resolveInitialLocale);
   const [gpuQuality, setGpuQuality] = useState<GpuQualityMode>('auto');
@@ -133,7 +134,7 @@ export default function App() {
 
   const [bookingInput, setBookingInput] = useState<BookingInput>({
     brand: 'catamaran',
-    bookingKind: 'request',
+    bookingKind: publicPreview ? 'inquiry' : 'request',
     serviceId: 'cat-shared-coast',
     vesselId: 'lady-joana',
     portId: 'lloret',
@@ -484,6 +485,7 @@ export default function App() {
         brand={brand}
         locale={locale}
         webglActive={webglActive}
+        showOperations={!publicPreview}
         onOpenOps={() => setOpsOpen(true)}
         onScrollToBooking={() => scrollToSection('reservas')}
       />
@@ -511,6 +513,7 @@ export default function App() {
             onQuickSearchSubmit={() => scrollToSection('reservas')}
             onApplyPreset={handleApplyPreset}
             onOpenAiConcierge={() => setAiOpen(true)}
+            showAiConcierge={!publicPreview}
           />
 
           <FleetSection
@@ -577,6 +580,7 @@ export default function App() {
             locale={locale}
             vessels={vessels}
             bookings={bookings}
+            previewMode={publicPreview}
             settings={settings}
             input={bookingInput}
             onChange={updateBookingInput}
@@ -597,7 +601,7 @@ export default function App() {
 
       <AppErrorBoundary>
         <Suspense fallback={null}>
-          <LazyOperationsPortalModal
+          {LazyOperationsPortalModal && !publicPreview && <LazyOperationsPortalModal
             open={opsOpen}
             locale={locale}
             vessels={vessels}
@@ -609,7 +613,7 @@ export default function App() {
               setOpsOpen(false);
               setProformaBooking(b);
             }}
-          />
+          />}
         </Suspense>
       </AppErrorBoundary>
 
@@ -622,7 +626,7 @@ export default function App() {
 
       <AppErrorBoundary>
         <Suspense fallback={null}>
-          <LazyAiConciergeDrawer
+          {LazyAiConciergeDrawer && !publicPreview && <LazyAiConciergeDrawer
             open={aiOpen}
             brand={brand}
             locale={locale}
@@ -630,7 +634,7 @@ export default function App() {
             cookieBannerVisible={cookieBannerVisible}
             onOpenChange={setAiOpen}
             onExecuteActions={handleExecuteAgentActions}
-          />
+          />}
         </Suspense>
       </AppErrorBoundary>
     </div>

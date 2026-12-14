@@ -55,6 +55,7 @@ interface HeroSectionProps {
   onQuickSearchSubmit: () => void;
   onApplyPreset: (preset: VoyagePreset) => void;
   onOpenAiConcierge: () => void;
+  showAiConcierge?: boolean;
 }
 
 export const HeroSection: React.FC<HeroSectionProps> = ({
@@ -77,6 +78,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
   onQuickSearchSubmit,
   onApplyPreset,
   onOpenAiConcierge,
+  showAiConcierge = true,
 }) => {
   const t = UI_TEXT[locale];
   const isDespedidas = brand === 'despedidas';
@@ -547,14 +549,14 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               {t.heroSecondary}
             </a>
 
-            <button
+            {showAiConcierge && <button
               type="button"
               onClick={onOpenAiConcierge}
               className="min-h-[48px] inline-flex items-center gap-2 rounded-lg border border-[#49C9C4]/50 bg-[#04121C]/90 px-5 py-3 text-sm font-medium text-white hover:border-[#49C9C4] hover:bg-[#061C2B] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
               <Sparkles className="h-4 w-4 text-[#49C9C4]" />
               <span>{t.aiLauncher}</span>
-            </button>
+            </button>}
           </div>
         </div>
       </div>

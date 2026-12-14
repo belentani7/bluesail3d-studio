@@ -7,6 +7,7 @@ interface TopBarProps {
   brand: BrandMode;
   locale: LocaleCode;
   webglActive?: boolean;
+  showOperations?: boolean;
   onOpenOps: () => void;
   onScrollToBooking: () => void;
 }
@@ -15,6 +16,7 @@ export const TopBar: React.FC<TopBarProps> = ({
   brand,
   locale,
   webglActive = false,
+  showOperations = true,
   onOpenOps,
   onScrollToBooking,
 }) => {
@@ -86,13 +88,13 @@ export const TopBar: React.FC<TopBarProps> = ({
           >
             {t.navBooking}
           </a>
-          <button
+          {showOperations && <button
             type="button"
             onClick={onOpenOps}
             className="text-white/90 hover:text-white transition-colors whitespace-nowrap shrink-0 underline-offset-4 hover:underline cursor-pointer drop-shadow-sm"
           >
             {t.navOps}
-          </button>
+          </button>}
         </nav>
 
         {/* Zone 3: 1 primary CTA button */}
@@ -142,7 +144,7 @@ export const TopBar: React.FC<TopBarProps> = ({
               {item.label}
             </a>
           ))}
-          <button
+          {showOperations && <button
             type="button"
             onClick={() => {
               setMobileOpen(false);
@@ -151,7 +153,7 @@ export const TopBar: React.FC<TopBarProps> = ({
             className="block w-full text-left rounded-lg px-3 py-2.5 text-sm font-medium text-white/90 hover:bg-white/10 cursor-pointer"
           >
             {t.navOps}
-          </button>
+          </button>}
           <button
             type="button"
             onClick={() => {
