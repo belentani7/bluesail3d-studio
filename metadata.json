@@ -1,0 +1,6 @@
+{
+  "name": "Costa Brava Sailing & Despedidas",
+  "description": "Plataforma náutica editorial y motor de reservas inteligente para catamaranes en Costa Brava (Lloret de Mar, Blanes, Tossa de Mar) y eventos privados en el mar.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

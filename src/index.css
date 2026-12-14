@@ -1,0 +1,105 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-ocean-deep: #061C2B;
+  --color-mediterranean: #087D91;
+  --color-turquoise: #49C9C4;
+  --color-ivory: #F7F5EF;
+  --color-sand: #D8C8AB;
+  --color-ink: #10232D;
+
+  --color-midnight: #071824;
+  --color-electric-ocean: #006CFF;
+  --color-coral: #FF674D;
+  --color-sunset: #FFB44F;
+  --color-aqua: #64E7D7;
+  --color-cream: #FFF8EE;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    background-color: #061C2B;
+    color: #F7F5EF;
+  }
+
+  body {
+    background-color: #F7F5EF;
+    color: #10232D;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid #49C9C4;
+    outline-offset: 2px;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@keyframes eqBar {
+  0%, 100% {
+    transform: scaleY(0.35);
+    transform-origin: bottom;
+  }
+  50% {
+    transform: scaleY(1);
+    transform-origin: bottom;
+  }
+}
+
+@keyframes kenBurnsSlow {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.06) translate3d(-1%, -1%, 0);
+  }
+  100% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #printable-proforma,
+  #printable-proforma * {
+    visibility: visible;
+  }
+  #printable-proforma {
+    position: fixed;
+    inset: 0;
+    background: #FFFFFF !important;
+    color: #10232D !important;
+    padding: 2rem;
+    z-index: 9999;
+    overflow: visible !important;
+    max-height: none !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+}
