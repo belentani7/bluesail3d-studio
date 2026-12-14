@@ -103,3 +103,21 @@
     display: none !important;
   }
 }
+
+
+/* Fleet OS 3 / visual foundation — preserve each edition's original brand and functionality. */
+@media screen {
+  :root { --fleet-design-accent: #49c9c4; --fleet-design-radius: 18px; }
+  h1,h2 { text-wrap: balance; }
+  :where(p, li) { overflow-wrap: break-word; }
+  :where(a, button, input, select, textarea, summary):focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
+  }
+  
+  
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto !important; }
+    button { transition-duration: 0.01ms !important; }
+  }
+}
