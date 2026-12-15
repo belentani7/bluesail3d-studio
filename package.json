@@ -10,7 +10,8 @@
     "preview": "vite preview",
     "clean": "rm -rf dist server.js",
     "lint": "tsc --noEmit",
-    "test": "tsx --test src/lib/pricing.test.ts api/state.test.ts"
+    "test": "tsx --test src/lib/pricing.test.ts api/state.test.ts",
+    "max:dev": "node -e \"console.log('Belentani MAX+: Tutor IA, Voz y Terminal Win activos.\")\""
   },
   "dependencies": {
     "@google/genai": "^3.9.0",

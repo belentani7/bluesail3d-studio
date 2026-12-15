@@ -1,75 +1,55 @@
-@import "tailwindcss";
+:root {
+  /* Colors */
+  --bg: #050508;
+  --bg-elevated: #0D0D14;
+  --surface: #14141C;
+  --surface-hover: #1C1C28;
+  --border: #2A2A3A;
+  --border-hover: #3A3A4A;
+  --accent: #FF6B35;
+  --accent-hover: #FF8550;
+  --accent-muted: #FF6B3533;
+  --text: #FAFAFA;
+  --text-muted: #6B6B7A;
+  --text-dim: #4A4A5A;
+  --success: #00D4AA;
+  --warning: #FFAA00;
+  --error: #FF4757;
 
-@theme {
-  --font-serif: "Cormorant Garamond", Georgia, serif;
-  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  /* Fonts */
+  --font-sans: "Space Grotesk", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+  --font-display: "Space Grotesk", system-ui, sans-serif;
 
-  --color-ocean-deep: #061C2B;
-  --color-mediterranean: #087D91;
-  --color-turquoise: #49C9C4;
-  --color-ivory: #F7F5EF;
-  --color-sand: #D8C8AB;
-  --color-ink: #10232D;
+  /* Spacing */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
 
-  --color-midnight: #071824;
-  --color-electric-ocean: #006CFF;
-  --color-coral: #FF674D;
-  --color-sunset: #FFB44F;
-  --color-aqua: #64E7D7;
-  --color-cream: #FFF8EE;
-}
+  /* Radius */
+  --radius-sm: 0.375rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+  --radius-2xl: 1.5rem;
+  --radius-full: 9999px;
 
-@layer base {
-  html {
-    scroll-behavior: smooth;
-    font-family: var(--font-sans);
-    -webkit-font-smoothing: antialiased;
-    background-color: #061C2B;
-    color: #F7F5EF;
-  }
+  /* Motion */
+  --duration-fast: 150ms;
+  --duration-normal: 250ms;
+  --duration-slow: 400ms;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in: cubic-bezier(0.7, 0, 0.84, 0);
+  --ease-in-out: cubic-bezier(0.87, 0, 0.13, 1);
 
-  body {
-    background-color: #F7F5EF;
-    color: #10232D;
-    overflow-x: hidden;
-  }
-
-  h1, h2, h3 {
-    text-wrap: balance;
-  }
-
-  :focus-visible {
-    outline: 2px solid #49C9C4;
-    outline-offset: 2px;
-  }
-
-  .tabular-nums {
-    font-variant-numeric: tabular-nums;
-  }
-}
-
-@keyframes eqBar {
-  0%, 100% {
-    transform: scaleY(0.35);
-    transform-origin: bottom;
-  }
-  50% {
-    transform: scaleY(1);
-    transform-origin: bottom;
-  }
-}
-
-@keyframes kenBurnsSlow {
-  0% {
-    transform: scale(1) translate3d(0, 0, 0);
-  }
-  50% {
-    transform: scale(1.06) translate3d(-1%, -1%, 0);
-  }
-  100% {
-    transform: scale(1) translate3d(0, 0, 0);
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -80,67 +60,3 @@
     scroll-behavior: auto !important;
   }
 }
-
-@media print {
-  body * {
-    visibility: hidden;
-  }
-  #printable-proforma,
-  #printable-proforma * {
-    visibility: visible;
-  }
-  #printable-proforma {
-    position: fixed;
-    inset: 0;
-    background: #FFFFFF !important;
-    color: #10232D !important;
-    padding: 2rem;
-    z-index: 9999;
-    overflow: visible !important;
-    max-height: none !important;
-  }
-  .no-print {
-    display: none !important;
-  }
-}
-
-
-/* Fleet OS 3 / visual foundation — preserve each edition's original brand and functionality. */
-@media screen {
-  :root { --fleet-design-accent: #49c9c4; --fleet-design-radius: 18px; }
-  h1,h2 { text-wrap: balance; }
-  :where(p, li) { overflow-wrap: break-word; }
-  :where(a, button, input, select, textarea, summary):focus-visible {
-    outline: 2px solid currentColor;
-    outline-offset: 4px;
-  }
-  
-  
-  @media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto !important; }
-    button { transition-duration: 0.01ms !important; }
-  }
-}
-
-
-/* BLUESAILS refined interface 2026-12-14 */
-:where(h1,h2,h3){text-wrap:balance}
-:where(p,li){overflow-wrap:break-word}
-:where(a,button,input,select,textarea):focus-visible{outline:3px solid #219c9e;outline-offset:4px}
-:where(button,a,input,select,textarea){-webkit-tap-highlight-color:rgba(35,160,161,.18)}
-:where(img,video){max-inline-size:100%}
-:where(input,textarea,select){max-inline-size:100%}
-:where(button,a){touch-action:manipulation}
-@media (hover:hover) and (prefers-reduced-motion:no-preference){
-  :where(.btn,.button,.cta,.card,.experience-card){transition:transform .2s ease,box-shadow .2s ease}
-  :where(.btn,.button,.cta,.experience-card):hover{transform:translateY(-2px)}
-}
-@media (max-width:600px){
-  :where(.btn,.button,.cta){min-block-size:44px}
-  :where(input:not([type=checkbox]):not([type=radio]),select,textarea){font-size:16px}
-}
-@media(prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto!important}
-  :where(.btn,.button,.cta,.card,.experience-card){transition:none!important;animation:none!important}
-}
-@media(forced-colors:active){:where(a,button):focus-visible{outline-color:Highlight}}
