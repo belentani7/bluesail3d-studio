@@ -15,7 +15,6 @@ import {
   DEFAULT_SITE_SETTINGS,
   EXPERIENCES_CATALOG,
   GENERATED_MEDIA,
-  VERIFIED_GUEST_REVIEWS,
 } from '../lib/catalog';
 import { formatLocalizedCurrency, UI_TEXT } from '../lib/i18n';
 import { filterComparatorExperiences } from '../lib/pricing';
@@ -669,7 +668,7 @@ export const ExperiencesAndComparator: React.FC<ExperiencesAndComparatorProps> =
               <div className="inline-flex items-center gap-1.5 font-mono text-xs font-bold text-[#10232D]">
                 <Star className="h-4 w-4 fill-[#FFB44F] text-[#FFB44F]" />
                 <span>
-                  {settings.googleReviewsRating || '5.0 / 5'} · {t.reviewsBadge}
+                  {settings.googleReviewsRating || ''} · {t.reviewsBadge}
                 </span>
               </div>
               <a
@@ -695,33 +694,7 @@ export const ExperiencesAndComparator: React.FC<ExperiencesAndComparatorProps> =
             </span>
           </div>
 
-          <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-3">
-            {VERIFIED_GUEST_REVIEWS.map((rev) => (
-              <article
-                key={rev.id}
-                className="flex flex-col justify-between rounded-lg border border-[#10232D]/10 bg-[#F7F5EF]/50 p-5"
-              >
-                <div>
-                  <div className="mb-2 flex items-center justify-between gap-2">
-                    <div className="flex items-center gap-0.5 text-[#FFB44F]" aria-label={`${rev.rating} / 5`}>
-                      {Array.from({ length: rev.rating }).map((_, idx) => (
-                        <Star key={idx} className="h-3.5 w-3.5 fill-current" />
-                      ))}
-                    </div>
-                    <span className="font-mono text-[11px] text-[#10232D]/60">
-                      {rev.verifiedChannel}
-                    </span>
-                  </div>
-                  <p className="text-sm leading-relaxed text-[#10232D]/85">
-                    &ldquo;{rev.quote[locale]}&rdquo;
-                  </p>
-                </div>
-                <p className="mt-4 border-t border-[#10232D]/10 pt-3 text-xs font-semibold text-[#087D91]">
-                  {rev.tripTag[locale]}
-                </p>
-              </article>
-            ))}
-          </div>
+          <p className="mt-6 text-sm text-[#10232D]/75">Consulta las opiniones originales mediante el enlace externo. / Read original reviews via the external link.</p>
         </div>
 
         {/* Cross-Brand Internal Traffic Bridge */}
@@ -751,7 +724,7 @@ export const ExperiencesAndComparator: React.FC<ExperiencesAndComparatorProps> =
             {t.faqSectionTitle}
           </h3>
           <div className="divide-y divide-[#10232D]/10">
-            {MARITIME_FAQS.map((faq) => {
+            {MARITIME_FAQS.filter(faq => !['fare-diff', 'cancellation-safety', 'weather-policy'].includes(faq.id)).map((faq) => {
               const isOpen = openFaqId === faq.id;
               return (
                 <div key={faq.id} className="py-3.5">
