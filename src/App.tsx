@@ -513,6 +513,21 @@ export default function App() {
             onOpenAiConcierge={() => setAiOpen(true)}
           />
 
+          <section aria-labelledby="official-blue-sail" className="mx-auto my-8 max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="rounded-2xl border border-[#087D91]/25 bg-[#F7F5EF] p-6 text-[#10232D] sm:p-9">
+              <p className="text-xs font-semibold uppercase tracking-widest text-[#087D91]">Blue Sail Costa Brava · Client reference / Referencia del cliente</p>
+              <h2 id="official-blue-sail" className="mt-2 font-serif text-3xl font-bold">La Ruta del Contrabando</h2>
+              <p className="mt-3 max-w-3xl">Excursión privada de 3 horas desde el Port de Blanes, rumbo a Tossa de Mar. Private 3-hour boat trip from Blanes towards Tossa de Mar.</p>
+              <p className="mt-3 text-sm">Santa Cristina · Fenals · Cala Canyelles · Cala Llevadó · Porto Pi. Recorrido sujeto al estado del mar / Route subject to sea conditions.</p>
+              <p className="mt-3 text-sm font-medium">Demostración: precios, flota, disponibilidad y reservas simuladas no constituyen una oferta confirmada. / Demo: simulated prices, fleet, availability and bookings are not confirmed offers.</p>
+              <div className="mt-5 flex flex-wrap gap-3">
+                <a className="rounded-lg bg-[#061C2B] px-5 py-3 font-semibold text-white focus-visible:outline-2 focus-visible:outline-offset-4" href="https://bluesailcostabrava.com/blanes/excursiones-en-barco/la-ruta-del-contrabando/">Ficha oficial / Official trip</a>
+                <a className="rounded-lg border border-[#087D91] px-5 py-3 font-semibold" href="https://wa.me/34657852904">WhatsApp oficial</a>
+                <a className="rounded-lg border border-[#087D91] px-5 py-3 font-semibold" href="https://bluesailcostabrava.com/">Web oficial / Official site</a>
+              </div>
+            </div>
+          </section>
+
           <FleetSection
             brand={brand}
             locale={locale}

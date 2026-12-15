@@ -141,7 +141,7 @@ test('buildWhatsAppHandoffUrl formats structured booking message cleanly', () =>
   const port = BOARDING_PORTS[0];
   const quote = calculateQuote(sampleInput, vessel, DEFAULT_SITE_SETTINGS);
   const url = buildWhatsAppHandoffUrl(sampleInput, vessel, port, quote, DEFAULT_SITE_SETTINGS);
-  assert.ok(url.startsWith('https://wa.me/34644022889?text='));
+  assert.ok(url.startsWith('https://wa.me/34657852904?text='));
   assert.ok(decodeURIComponent(url).includes('Lady Joana'));
   assert.ok(decodeURIComponent(url).includes('Lloret de Mar'));
 });

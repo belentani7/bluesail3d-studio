@@ -22,12 +22,12 @@ export const DEFAULT_SITE_SETTINGS: SiteSettings = {
   sharedMinorFare: 35,
   historicalReferenceNote:
     'Tarifa orientativa 2026: 50 € adulto (referencia estacional estándar anterior: 48 € adulto / 22 € menores <12 años, editable desde Gestión).',
-  whatsappNumber: '+34644022889',
+  whatsappNumber: '+34657852904',
   officePhoneBlanes: '+34 872 72 32 50',
   officePhoneLloret: '+34 972 10 86 47',
   contactEmail: 'info@bluesailcostabrava.com',
   officeAddress: 'Port de Blanes · Passeig Maestrança 109, Local 1, 17300 Blanes, Girona',
-  googleReviewsRating: '5.0 / 5',
+  googleReviewsRating: '',
   googleReviewsUrl: 'https://maps.google.com/?q=Blue+Sail+Costa+Brava+Port+de+Blanes',
   officialBookingEngineUrl:
     'https://fareharbor.com/embeds/book/catamaranlloret/?full-items=yes&flow=935351',
