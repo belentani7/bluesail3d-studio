@@ -137,7 +137,7 @@ export function buildWhatsAppHandoffUrl(
   quote: QuoteBreakdown,
   settings: SiteSettings
 ): string {
-  const digits = settings.whatsappNumber.replace(/[^0-9]/g, '') || '34644022889';
+  const digits = settings.whatsappNumber.replace(/[^0-9]/g, '') || '34657852904';
   const kindLabel =
     input.bookingKind === 'inquiry'
       ? 'CONSULTA ORIENTATIVA'

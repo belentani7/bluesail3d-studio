@@ -146,7 +146,7 @@ function readStore(): PersistedData {
       ...rawSettings,
     };
 
-    if (!rawSettings.whatsappNumber || rawSettings.whatsappNumber === '+34600000000') {
+    if (!rawSettings.whatsappNumber || (rawSettings.whatsappNumber === '+34600000000' || rawSettings.whatsappNumber === '+34644022889')) {
       mergedSettings.whatsappNumber = DEFAULT_SITE_SETTINGS.whatsappNumber;
       migrated = true;
     }
@@ -169,7 +169,7 @@ function readStore(): PersistedData {
       !rawSettings.officePhoneLloret ||
       !rawSettings.contactEmail ||
       !rawSettings.officeAddress ||
-      !rawSettings.googleReviewsRating ||
+      typeof rawSettings.googleReviewsRating !== 'string' ||
       !rawSettings.googleReviewsUrl
     ) {
       migrated = true;
