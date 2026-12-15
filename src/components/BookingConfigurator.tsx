@@ -33,6 +33,7 @@ interface BookingConfiguratorProps {
   locale: LocaleCode;
   vessels: Vessel[];
   bookings: BookingRecord[];
+  previewMode?: boolean;
   settings: SiteSettings;
   input: BookingInput;
   onChange: (patch: Partial<BookingInput>) => void;
@@ -166,6 +167,7 @@ export const BookingConfigurator: React.FC<BookingConfiguratorProps> = ({
   locale,
   vessels,
   bookings,
+  previewMode = false,
   settings,
   input,
   onChange,
@@ -235,6 +237,15 @@ export const BookingConfigurator: React.FC<BookingConfiguratorProps> = ({
     }
 
     setSubmitting(true);
+    if (import.meta.env.PROD || previewMode) {
+      window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+      setFeedback({
+        type: 'ok',
+        text: previewCopy[locale],
+      });
+      setSubmitting(false);
+      return;
+    }
     try {
       const res = await fetch('/api/bookings', {
         method: 'POST',
@@ -303,8 +314,12 @@ export const BookingConfigurator: React.FC<BookingConfiguratorProps> = ({
           <p className="mt-2 text-sm text-white/75">{t.bookSubtitle}</p>
         </div>
 
-        {/* Booking Mode Selector */}
-        <div className="mb-8 grid grid-cols-1 gap-3 md:grid-cols-3">
+        {/* The public preview has no booking backend; local Express keeps its existing modes. */}
+        {previewMode ? (
+          <p className="mb-8 max-w-3xl rounded-xl border border-white/15 bg-white/5 p-4 text-sm leading-relaxed text-white/80">
+            {previewNotice[locale]}
+          </p>
+        ) : <div className="mb-8 grid grid-cols-1 gap-3 md:grid-cols-3">
           {kindOptions.map((opt) => {
             const active = input.bookingKind === opt.key;
             return (
@@ -325,7 +340,7 @@ export const BookingConfigurator: React.FC<BookingConfiguratorProps> = ({
               </button>
             );
           })}
-        </div>
+        </div>}
 
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
           {/* Left: Structured Configurator Form (7 cols) */}
@@ -601,8 +616,8 @@ export const BookingConfigurator: React.FC<BookingConfiguratorProps> = ({
                     : 'bg-[#D8C8AB] text-[#061C2B] hover:bg-[#e5d8c0]'
                 }`}
               >
-                <FileText className="h-4 w-4" />
-                <span>{submitting ? t.submittingLabel : t.btnSubmitBooking}</span>
+                {previewMode ? <MessageCircle className="h-4 w-4" /> : <FileText className="h-4 w-4" />}
+                <span>{submitting ? t.submittingLabel : previewMode ? t.btnWhatsApp : t.btnSubmitBooking}</span>
               </button>
 
               <a
@@ -761,4 +776,30 @@ export const BookingConfigurator: React.FC<BookingConfiguratorProps> = ({
       </div>
     </section>
   );
+};
+
+const previewCopy: Record<LocaleCode, string> = {
+  es: 'Consulta preparada para WhatsApp. El equipo confirmará la disponibilidad.',
+  ca: 'Consulta preparada per a WhatsApp. L’equip confirmarà la disponibilitat.',
+  en: 'Inquiry prepared for WhatsApp. The team will confirm availability.',
+  fr: 'Demande préparée pour WhatsApp. L’équipe confirmera les disponibilités.',
+  de: 'Anfrage für WhatsApp vorbereitet. Das Team bestätigt die Verfügbarkeit.',
+  it: 'Richiesta pronta per WhatsApp. Il team confermerà la disponibilità.',
+  pt: 'Consulta preparada para o WhatsApp. A equipa confirmará a disponibilidade.',
+  nl: 'Aanvraag voorbereid voor WhatsApp. Het team bevestigt de beschikbaarheid.',
+  ru: 'Запрос подготовлен для WhatsApp. Команда подтвердит наличие мест.',
+  pl: 'Zapytanie przygotowane do WhatsApp. Zespół potwierdzi dostępność.',
+};
+
+const previewNotice: Record<LocaleCode, string> = {
+  es: 'Configura tu consulta y continúa por WhatsApp. Esta vista no comprueba disponibilidad ni registra reservas; el equipo confirmará los detalles.',
+  ca: 'Configura la consulta i continua per WhatsApp. Aquesta vista no comprova disponibilitat ni registra reserves; l’equip confirmarà els detalls.',
+  en: 'Set up your inquiry and continue on WhatsApp. This preview does not check availability or record bookings; the team will confirm the details.',
+  fr: 'Préparez votre demande puis continuez sur WhatsApp. Cet aperçu ne vérifie pas les disponibilités et n’enregistre aucune réservation ; l’équipe confirmera les détails.',
+  de: 'Stellen Sie Ihre Anfrage zusammen und fahren Sie über WhatsApp fort. Diese Vorschau prüft keine Verfügbarkeit und erfasst keine Buchungen; das Team bestätigt die Details.',
+  it: 'Prepara la richiesta e continua su WhatsApp. Questa anteprima non verifica la disponibilità né registra prenotazioni; il team confermerà i dettagli.',
+  pt: 'Prepare a consulta e continue pelo WhatsApp. Esta pré-visualização não verifica disponibilidade nem regista reservas; a equipa confirmará os detalhes.',
+  nl: 'Stel uw aanvraag samen en ga verder via WhatsApp. Deze preview controleert geen beschikbaarheid en registreert geen boekingen; het team bevestigt de details.',
+  ru: 'Подготовьте запрос и продолжите в WhatsApp. Эта версия не проверяет наличие мест и не регистрирует бронирования; команда подтвердит детали.',
+  pl: 'Przygotuj zapytanie i kontynuuj przez WhatsApp. Ta wersja nie sprawdza dostępności ani nie zapisuje rezerwacji; zespół potwierdzi szczegóły.',
 };
