@@ -46,13 +46,13 @@ test('calculates shared excursion fare for adults and minors with 21% VAT and 30
   const vessel = INITIAL_VESSELS.find((v) => v.id === 'lady-joana')!;
   const quote = calculateQuote(sampleInput, vessel, DEFAULT_SITE_SETTINGS);
 
-  // 4 * 50 + 2 * 35 = 270 subtotal
+  // 4 * 48 + 2 * 22 = 236 subtotal (simulation)
   assert.equal(quote.totalGuests, 6);
   assert.equal(quote.isPerPerson, true);
-  assert.equal(quote.baseAmount, 270);
-  assert.equal(quote.vatAmount, 56.7);
-  assert.equal(quote.totalEstimate, 326.7);
-  assert.equal(quote.depositAmount, 98.01);
+  assert.equal(quote.baseAmount, 236);
+  assert.equal(quote.vatAmount, 49.56);
+  assert.equal(quote.totalEstimate, 285.56);
+  assert.equal(quote.depositAmount, 85.67);
   assert.equal(quote.capacityExceeded, false);
 });
 
@@ -243,7 +243,7 @@ test('shared_4h_party calculates per-person rate properly', () => {
     DEFAULT_SITE_SETTINGS
   );
   assert.equal(quote.isPerPerson, true);
-  assert.equal(quote.baseAmount, 500);
+  assert.equal(quote.baseAmount, 480);
 });
 
 test('computePerGuestShare and getCoastalRadiusKm compute exact values and localized timelines work', () => {

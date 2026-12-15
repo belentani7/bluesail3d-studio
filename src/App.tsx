@@ -520,7 +520,10 @@ export default function App() {
               <p className="mt-3 max-w-3xl">Excursión privada de 3 horas desde el Port de Blanes, rumbo a Tossa de Mar. Private 3-hour boat trip from Blanes towards Tossa de Mar.</p>
               <p className="mt-3 text-sm">Santa Cristina · Fenals · Cala Canyelles · Cala Llevadó · Porto Pi. Recorrido sujeto al estado del mar / Route subject to sea conditions.</p>
               <p className="mt-3 text-sm font-medium">Demostración: precios, flota, disponibilidad y reservas simuladas no constituyen una oferta confirmada. / Demo: simulated prices, fleet, availability and bookings are not confirmed offers.</p>
+              <p className="mt-3 text-sm">Tour compartido: referencia publicada de 48 € adulto / 22 € menor de 12 años. Partyboat del sábado: desde 48 €. Confirmar temporada 2027, precio final y condiciones en la ficha oficial.</p>
               <div className="mt-5 flex flex-wrap gap-3">
+                <a className="rounded-lg border border-[#087D91] px-5 py-3 font-semibold" href="https://bluesailcostabrava.com/lloret/catamaran/tour-compartido/">Tour compartido / Shared tour</a>
+                <a className="rounded-lg border border-[#087D91] px-5 py-3 font-semibold" href="https://bluesailcostabrava.com/lloret/fiesta-barco/catamaran-compartido/">Partyboat</a>
                 <a className="rounded-lg bg-[#061C2B] px-5 py-3 font-semibold text-white focus-visible:outline-2 focus-visible:outline-offset-4" href="https://bluesailcostabrava.com/blanes/excursiones-en-barco/la-ruta-del-contrabando/">Ficha oficial / Official trip</a>
                 <a className="rounded-lg border border-[#087D91] px-5 py-3 font-semibold" href="https://wa.me/34657852904">WhatsApp oficial</a>
                 <a className="rounded-lg border border-[#087D91] px-5 py-3 font-semibold" href="https://bluesailcostabrava.com/">Web oficial / Official site</a>

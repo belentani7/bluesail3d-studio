@@ -15,7 +15,7 @@ import {
   DEFAULT_SITE_SETTINGS,
   EXPERIENCES_CATALOG,
   GENERATED_MEDIA,
-  } from '../lib/catalog';
+} from '../lib/catalog';
 import { formatLocalizedCurrency, UI_TEXT } from '../lib/i18n';
 import { filterComparatorExperiences } from '../lib/pricing';
 import type {
@@ -724,7 +724,7 @@ export const ExperiencesAndComparator: React.FC<ExperiencesAndComparatorProps> =
             {t.faqSectionTitle}
           </h3>
           <div className="divide-y divide-[#10232D]/10">
-            {MARITIME_FAQS.map((faq) => {
+            {MARITIME_FAQS.filter(faq => !['fare-diff', 'cancellation-safety', 'weather-policy'].includes(faq.id)).map((faq) => {
               const isOpen = openFaqId === faq.id;
               return (
                 <div key={faq.id} className="py-3.5">
