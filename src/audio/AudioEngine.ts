@@ -25,7 +25,7 @@ export class AudioEngine {
   private gain: GainNode | null = null;
   private config: AudioEngineConfig;
   private state: AudioEngineState = 'suspended';
-  private started = false;
+  
 
   private frequencyData: Float32Array | null = null;
   private timeDomainData: Float32Array | null = null;
@@ -93,7 +93,7 @@ export class AudioEngine {
       await ctx.resume();
     }
     this.state = 'running';
-    this.started = true;
+    
   }
 
   async suspend(): Promise<void> {
@@ -113,7 +113,7 @@ export class AudioEngine {
     this.analyser = null;
     this.gain = null;
     this.state = 'closed';
-    this.started = false;
+    
   }
 
   setGain(value: number): void {
@@ -135,7 +135,7 @@ export class AudioEngine {
     const analyser = this.analyser;
     const freqData = this.frequencyData;
     if (!analyser || !freqData) return 0;
-    analyser.getFloatFrequencyData(freqData as unknown as Float32Array);
+    analyser.getFloatFrequencyData(freqData as Float32Array<ArrayBuffer>);
     const n = Math.min(out.length, freqData.length);
     out.set(freqData.subarray(0, n) as unknown as Float32Array);
     return n;
@@ -145,7 +145,7 @@ export class AudioEngine {
     const analyser = this.analyser;
     const timeData = this.timeDomainData;
     if (!analyser || !timeData) return 0;
-    analyser.getFloatTimeDomainData(timeData as unknown as Float32Array);
+    analyser.getFloatTimeDomainData(timeData as Float32Array<ArrayBuffer>);
     const n = Math.min(out.length, timeData.length);
     out.set(timeData.subarray(0, n) as unknown as Float32Array);
     return n;
@@ -165,7 +165,7 @@ export class AudioEngine {
     if (!analyser || !freqData) return false;
 
     const binCount = analyser.frequencyBinCount;
-    analyser.getFloatFrequencyData(freqData as unknown as Float32Array);
+    analyser.getFloatFrequencyData(freqData as Float32Array<ArrayBuffer>);
 
     const byteData = new Uint8Array(binCount);
     for (let i = 0; i < binCount; i++) {
@@ -207,7 +207,8 @@ export class AudioEngine {
     this.frequencyData = null;
     this.timeDomainData = null;
     this.state = 'closed';
-    this.started = false;
+    
   }
 }
+
 
